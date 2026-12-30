@@ -18,6 +18,18 @@ Imagine two long summaries and two short captions. They reserve 700, 700, 300 an
 
 The planner handles up to 12 independent requests. Fewer rounds do not guarantee lower elapsed time on a particular machine.
 
+## Find the missing space in a supposedly full batch
+
+A spreadsheet that adds only the prompt and reply sizes says two 500-token jobs fit in a 1,000-token pool. A server that allocates fixed blocks can require more room.
+
+**Worked example** — Give each of two requests a 400-token prompt and a 100-token reply allowance. Set two slots, 256-token blocks and zero padding. Each 500-token job rounds up to 512. The planner should return two batches at a pool of 1,000 and one batch at 1,024. Keep the prompt and reply limits identical in both trials.
+
+**What you gain** — The reservation list explains exactly why the second job does not fit. You can check the allocation assumptions before shortening useful answers.
+
+**When to keep it simple** — For a single job without rounding, use simple addition. The planner estimates how many batches you need. Hardware and generation time determine how long they take.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## Four requests, two slots
 
 Use Python 3.10 or newer. No packages, model or credentials required.
