@@ -6,6 +6,18 @@
 
 **[Download ZIP](../../releases/download/v1.0.0/batch-fit-1.0.0.zip)** &nbsp; · &nbsp; [SHA-256](../../releases/download/v1.0.0/SHA256SUMS.txt) &nbsp; · &nbsp; [Release notes](../../releases/tag/v1.0.0)
 
+## Can four requests finish in two rounds?
+
+Imagine two long summaries and two short captions. They reserve 700, 700, 300 and 300 tokens. With two slots, a 1,000-token pool, no padding and one-token blocks, pairing each summary with a caption finishes the queue in **two rounds**. Filling in input order takes three.
+
+- **Plan a nightly batch** — Compare the number of rounds at different slot counts before committing hardware to the job.
+- **Catch oversized work** — Check each request with its maximum reply included. Split an oversized document before it reaches the server.
+
+> [!TIP]
+> Try `python batch_fit.py --pool 1000 --slots 2 --padding 0 --block 1 600/100 600/100 200/100 200/100`. Each pair is input tokens and reply allowance.
+
+The planner handles up to 12 independent requests. Fewer rounds do not guarantee lower elapsed time on a particular machine.
+
 ## Four requests, two slots
 
 Use Python 3.10 or newer. No packages, model or credentials required.
